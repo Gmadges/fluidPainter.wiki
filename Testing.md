@@ -1,3 +1,9 @@
-# TODO Build test setup
+# Testing
 
-get a couple traviscl things working
+### Running Tests
+
+```
+$ npm install 
+$ npm run build-ts
+$ npm test
+```

@@ -31,6 +31,6 @@ You can pass a port number if that is already taken.
 
 I have a copy running [here.](http://swadgescode.xyz/test/index.html) This is not guaranteed to be up to date.
 
-## Using
+## Controls
 
 What the settings do.
