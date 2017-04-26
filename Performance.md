@@ -1,4 +1,6 @@
 # Performance
 
-use of asm.js
-look at web assembly
+use of asm.js vs WASM
+chrome profiling
+speed of webGL and buffers
+

@@ -33,4 +33,4 @@ I have a copy running [here.](http://swadgescode.xyz/test/index.html) This is no
 
 ## Controls
 
-What the settings do.
+What the settings do. in detail explanation
