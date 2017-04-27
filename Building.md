@@ -13,6 +13,7 @@
 
 Getting and Building the Code
 -----------------------------
+[[https://github.com/Gmadges/fluidPainter/blob/master/img/build.png|alt=octocat]]
 
 ### 1. Clone the repo:
 
