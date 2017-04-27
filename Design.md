@@ -10,7 +10,8 @@ and tackle issues in a new medium
 
 ### Basic Premise
 
-[[https://github.com/Gmadges/fluidPainter/blob/master/img/basicLayout.png|alt=octocat]]
+[[https://github.com/Gmadges/fluidPainter/blob/master/img/BasicLayout.png|alt=octocat]]
+[[https://github.com/Gmadges/fluidPainter/blob/master/img/BasicLayout.svg|alt=octocat]]
 
 This is would be a braser based web app.
 I decided to make most of the display code seperate to the emscripten layer for ease and speed when prototyping thr 
