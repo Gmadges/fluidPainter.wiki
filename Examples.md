@@ -1,4 +1,4 @@
-# Here are some examples of usage.
+# Here are some examples of usage and what can be acheived.
 
 [[https://github.com/Gmadges/fluidPainter/blob/master/img/birdy.jpg|alt=octocat]]
 * Image by Francesca Ross

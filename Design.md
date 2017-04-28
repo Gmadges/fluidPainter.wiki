@@ -1,21 +1,13 @@
-# Design
 This page is going try and discuss some of the design decisions I've made.
 
 ## Main design of the project
 
 ### Inspiration and idea:
-ref the fluid paper
-browser based for cross platform
-and tackle issues in a new medium
-
-### Basic Premise
-
-[[https://github.com/Gmadges/fluidPainter/blob/master/img/BasicLayout.png|alt=octocat]]
-
-This is would be a braser based web app.
-I decided to make most of the display code seperate to the emscripten layer for ease and speed when prototyping thr 
+1. My inspiration for this project came from seeing a paper called "WetBrush" which detailed a painting system that uses fluid dynamics to acheive a reaistic painting experience. 
+2. I decided that i wanted to make a project that was cross platform and easy to share. For this reason I decided to make it browser based.
 
 #### Tool choice:
+
 ##### Emscripten: 
 Emscripten is a tool that can compile C/C++ code into javascript, specifically asm.js. Asm.js is a dialect of javascript that can be more performant.
 I chose emscripten because it allowed me to have a small amount of famialarity using C++ and would hopefully enable me to have greater performance than standard javascript.
@@ -30,25 +22,46 @@ I use nodejs and npm for my build system just because of its flexibility.
 Mocha is the testing framework i decided to use.
 
 ##### Styling:
-* Bootstrap V4
-* Fontawesome
+* Bootstrap V4 - styling and responsive layouts
+* Fontawesome - icons
 * Bootstrap - Colorpicker
 
-#### Key Design points:
+### Key Design points:
+
+#### Basic Premise
+[[https://github.com/Gmadges/fluidPainter/blob/master/img/BasicLayout.png|alt=octocat]]
+
 ##### API design:
 Tried to make the emscripten side of things an api style.
+add tpyescript interface for better code writing.
 
 ##### Buffers:
-The system works around the idea of manipulating 'buffers' of data. I used 2d textures bound to framebuffers to as my buffer data structure. I wanted to use WebGL as a method of improving performance, therefore textures were my only choice.
+The system works around the idea of manipulating 'buffers' of data. I used 2d textures bound to framebuffers to as my buffer data structure. I wanted to use WebGL as a method of improving performance, therefore textures were my only choice to have accessible data.
 
-##### fluid solving
-ref gpu gems fast fluid solving as my main point of contact
+##### Using Emscripten
+Decided to let the main loop be done in javascript for maximum flexibility to the user. I used emscriptens in built cpp binding code "Embind" as my tool of choice to create javascript bindings.
+
+##### Fluid solving:
+GPU Gems was a main source of info for the fluid simulation.
 look at the other webgl chrome experiemnt for a look at what webGL 1.0 is capable of.
 
-##### user input
+##### User input:
 User interaction proved to be quite tricky. Interaction between the typescript layer and emscripten proved to be not the easiest thing to do.
-I kept most user input code 
+I kept most user input code.
+generate vertex arrays and such on the fly with textures
+and i use an array style stucture in asm to store for easier code manipulation on the thingy side
 
-#### Tradeoffs
+#### Trade Offs:
+Code readability using .hpp files instead of standard .h/.cpp due to linking errors and embind.
+I put input above performance. I could have throttled the input somewhat.
+But i wanted the user experience to be solid.
 
-#### Further
+#### Improvements:
+* Better visualisation of the fluid to provide depth. You could use the pressure buffer to show depth. //todo
+* Get it working on mac
+* boundary checks on the fluid solver should be implemented
+* More user control and expansion. e.g. load own brushes and starter image and create own shaders.
+
+#### References:
+Chen, Z., Kim, B., Ito, D. and Wang, H., 2015. Wetbrush: Gpu-based 3d painting simulation at the bristle level. ACM Transactions on Graphics (TOG), 34(6), p.200.
+Harris, M.J., 2005, July. Fast fluid dynamics simulation on the GPU. In SIGGRAPH Courses (p. 220).

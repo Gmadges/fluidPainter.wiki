@@ -1,1 +1,1 @@
-# welcome to the Fluid Painter WIKI!!!!!!!
+# Welcome to the Fluid painter Wiki.
