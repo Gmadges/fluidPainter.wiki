@@ -1,5 +1,3 @@
-This page is going try and discuss some of the design decisions I've made.
-
 ## Main design of the project
 
 ### Inspiration and idea:
@@ -10,21 +8,21 @@ This page is going try and discuss some of the design decisions I've made.
 
 ##### Emscripten: 
 Emscripten is a tool that can compile C/C++ code into javascript, specifically asm.js. Asm.js is a dialect of javascript that can be more performant.
-I chose emscripten because it allowed me to have a small amount of famialarity using C++ and would hopefully enable me to have greater performance than standard javascript.
+I chose emscripten because it allowed me to have a small amount of familiarity using C++ and would hopefully enable me to have greater performance than writing standard javascript.
 
 ##### Typescript:
-I chose to use typescript for most of my javascript side coding. Although this adds an extra build step, I think typescripts type system and other features allows for more robust code creation. 
+I chose to use Typescript for most of my javascript side coding. Although this adds an extra build step, I think typescripts type system and other language features results in more robust code. 
 
 ##### Nodejs + Npm:
-I use nodejs and npm for my build system just because of its flexibility.
+I use nodejs and npm for my build system just because of its flexibility and ease of use with web applications.
 
 ##### Mocha:
-Mocha is the testing framework i decided to use.
+Mocha is the testing framework I decided to use.
 
 ##### Styling:
-* Bootstrap V4 - styling and responsive layouts
-* Fontawesome - icons
-* Bootstrap - Colorpicker
+* Bootstrap V4 - styling and responsive layouts.
+* Fontawesome - icons.
+* Bootstrap-ColorPicker - Colorpicker.
 
 ### Key Design points:
 
@@ -32,17 +30,16 @@ Mocha is the testing framework i decided to use.
 [[https://github.com/Gmadges/fluidPainter/blob/master/img/BasicLayout.png|alt=octocat]]
 
 ##### API design:
-Tried to make the emscripten side of things an api style.
-add tpyescript interface for better code writing.
+My main idea was to make the emscripten portion of the code act like an API. Another point of inspiration came from OpenCV and its use of the "Mat" class as a data structure.
 
 ##### Buffers:
 The system works around the idea of manipulating 'buffers' of data. I used 2d textures bound to framebuffers to as my buffer data structure. I wanted to use WebGL as a method of improving performance, therefore textures were my only choice to have accessible data.
 
 ##### Using Emscripten
-Decided to let the main loop be done in javascript for maximum flexibility to the user. I used emscriptens in built cpp binding code "Embind" as my tool of choice to create javascript bindings.
+Decided to let the main loop be controlled by the javascript portion for maximum flexibility to the user. I used emscriptens in built cpp binding code "Embind" as my tool of choice to create javascript bindings.
 
 ##### Fluid solving:
-GPU Gems was a main source of info for the fluid simulation.
+GPU Gems was a main source of info for the fluid simulation. I had to manipulate the code slightly to work for webGL.
 look at the other webgl chrome experiemnt for a look at what webGL 1.0 is capable of.
 
 ##### User input:
