@@ -51,6 +51,10 @@ I kept most user input code.
 generate vertex arrays and such on the fly with textures
 and i use an array style stucture in asm to store for easier code manipulation on the thingy side
 
+##### Undo/Redo
+wrote a generic class to handle this. suited itself to TDD so i did that.
+problem was that i wanted to instantiate a set amount of buffers and not have to recreate them due to performance and a limited amount of buffers being available.
+
 #### Trade Offs:
 Code readability using .hpp files instead of standard .h/.cpp due to linking errors and embind.
 I put input above performance. I could have throttled the input somewhat.
