@@ -9,6 +9,7 @@ $ npm test
 ### Thoughts on testing:
 I found it quite difficult to write tests for a project like this.
 At the moment the coverage of my tests is pitiful.
+I used TDD(Test Driven Development) to create the undo class.
 
 ##### Improving testing
 These are some things I would consider if i were to try and improve the testing of this project.

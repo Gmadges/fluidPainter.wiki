@@ -30,7 +30,7 @@ Mocha is the testing framework I decided to use.
 [[https://github.com/Gmadges/fluidPainter/blob/master/img/BasicLayout.png|alt=octocat]]
 
 ##### API design:
-My main idea was to make the emscripten portion of the code act like an API. Another point of inspiration came from OpenCV and its use of the "Mat" class as a data structure.
+My main idea was to make the emscripten portion of the code act like an API. Another point of inspiration came from OpenCV and its use of the "Mat" class as a data structure that could be passed thorugh different operations.
 
 ##### Buffers:
 The system works around the idea of manipulating 'buffers' of data. I used 2d textures bound to framebuffers to as my buffer data structure. I wanted to use WebGL as a method of improving performance, therefore textures were my only choice to have accessible data.
@@ -40,12 +40,12 @@ Decided to let the main loop be controlled by the javascript portion for maximum
 
 ##### Fluid solving:
 GPU Gems was a main source of info for the fluid simulation. I had to manipulate the code slightly to work for webGL.
-look at the other webgl chrome experiemnt for a look at what webGL 1.0 is capable of.
+look at the other webgl chrome experiemnt for a look at what webGL 1.0 is capable of producing.
 
 ##### User input:
 User interaction proved to be quite tricky. Interaction between the typescript layer and emscripten proved to be not the easiest thing to do.
-I kept most user input code.
-generate vertex arrays and such on the fly with textures
+I kept most user input code on the javascript side to give the greatest flexibilty.
+generate vertex arrays and such on the fly with textures strethed across them.
 and i use an array style stucture in asm to store for easier code manipulation on the thingy side
 
 ##### Undo/Redo
@@ -58,6 +58,7 @@ I put input above performance. I could have throttled the input somewhat.
 But i wanted the user experience to be solid.
 
 #### Improvements:
+* Improved user input. There is still artifects then the brush is moves quickly.
 * Better visualisation of the fluid to provide depth. You could use the pressure buffer to show depth. //todo
 * Get it working on mac
 * boundary checks on the fluid solver should be implemented
