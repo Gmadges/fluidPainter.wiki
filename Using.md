@@ -23,7 +23,7 @@ You can pass a port number if that is already taken.
 
 #### Going to a website
 
-I have a copy running [here.](http://swadgescode.xyz/test/index.html) This is not guaranteed to be up to date.
+I have a copy running [here.](http://swadgescode.xyz/test/index.html) This is not guaranteed to be up to date with latest build.
 
 ### Controls
 * __Save Button__ - Clicking this opens a new tab with a .png available for saving.
@@ -39,6 +39,8 @@ I have a copy running [here.](http://swadgescode.xyz/test/index.html) This is no
 ##### Canvas:
 * __Scale__ - This refers to the scale of the canvas. e.g. 0.5 means that the canvas actually contains 0.5x the amount of pixels. This resets the canvas.
 * __Size__ - Adjust to change the size of the paint canvas. This resets the canvas.
+* __Undo__ - Undoes last brush stroke. can undo a maximum of 4 brush strokes. Key shortcuts: U and Ctrl+Z.
+* __Redo__ - Redoes the undid brush stroke. Key shortcuts: R and Ctrl+Y.
 
 ##### Fluids:
 * __Pressure Iterations__ - This is the amount of iterations the pressure solve carries out. A higher number results in a more accurate simulation.

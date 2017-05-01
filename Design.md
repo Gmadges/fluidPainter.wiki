@@ -19,6 +19,9 @@ I use nodejs and npm for my build system just because of its flexibility and eas
 ##### Mocha:
 Mocha is the testing framework I decided to use.
 
+##### JQuery:
+I used JQuery as a helper library for working with the html DOM.
+
 ##### Styling:
 * Bootstrap V4 - styling and responsive layouts.
 * Fontawesome - icons.
@@ -46,7 +49,7 @@ look at the other webgl chrome experiemnt for a look at what webGL 1.0 is capabl
 User interaction proved to be quite tricky. Interaction between the typescript layer and emscripten proved to be not the easiest thing to do.
 I kept most user input code on the javascript side to give the greatest flexibilty.
 generate vertex arrays and such on the fly with textures strethed across them.
-and i use an array style stucture in asm to store for easier code manipulation on the thingy side
+and I use an array style stucture in asm to store for easier code manipulation on the thingy side
 
 ##### Undo/Redo
 wrote a generic class to handle this. suited itself to TDD so i did that.

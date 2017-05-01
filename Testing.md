@@ -14,6 +14,6 @@ I used TDD(Test Driven Development) to create the undo class.
 ##### Improving testing
 These are some things I would consider if i were to try and improve the testing of this project.
 
-* Test the dom manipulation side of things using a headless browser. Most of these headless browsers still don't support up to date features such as asm.js etc. This means it would be difficult to test most of these features used in this app.
+* Test the dom manipulation side of things using a headless browser. Most of these headless browsers still don't support up to date features such as asm.js etc. This means it would be difficult to test most of these features used in this app. Near the end of this project it was announced that chrome wil have the ability to run headless, that may provide the system needed to test this application.
 
 * If it was possible to test the webGL code. I could look into testing the shaders by using a pre-determined texture as input and then using gl.ReadPixels to test each pixel for its computed value.
