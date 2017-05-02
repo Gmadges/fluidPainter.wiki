@@ -1,26 +1,26 @@
 ## Main design of the project
 
 ### Inspiration and idea:
-1. My inspiration for this project came from seeing a paper called "WetBrush" which detailed a painting system that uses fluid dynamics to acheive a reaistic painting experience. 
-2. I decided that i wanted to make a project that was cross platform and easy to share. For this reason I decided to make it browser based.
+1. My inspiration for this project came from seeing a paper called "WetBrush"[1] which detailed a painting system that uses fluid dynamics to achieve a realistic painting experience. 
+2. I decided that I wanted to make a project that was cross platform and easy to share. For this reason I decided to make it browser based.
 
 #### Tool choice:
 
 ##### Emscripten: 
-Emscripten is a tool that can compile C/C++ code into javascript, specifically asm.js. Asm.js is a dialect of javascript that can be more performant.
+Emscripten is a tool that can compile C/C++ code into javascript, specifically asm.js. Asm.js is a dialect of javascript that has the potential to out perform conventional javascript.
 I chose emscripten because it allowed me to have a small amount of familiarity using C++ and would hopefully enable me to have greater performance than writing standard javascript.
 
 ##### Typescript:
 I chose to use Typescript for most of my javascript side coding. Although this adds an extra build step, I think typescripts type system and other language features results in more robust code. 
 
 ##### Nodejs + Npm:
-I use nodejs and npm for my build system just because of its flexibility and ease of use with web applications.
+I use nodejs and npm for my build system and testing just because of its flexibility and ease of use with web applications.
 
-##### Mocha:
-Mocha is the testing framework I decided to use.
+##### Mocha and Chai:
+Mocha is the testing framework I decided to use. I chose it because it seemed simple an flexible to get up and running. Chai is an assertion library that used for testing.
 
 ##### JQuery:
-I used JQuery as a helper library for working with the html DOM.
+I used JQuery for most of the code that required listening to DOM events and any DOM manipulation.
 
 ##### Styling:
 * Bootstrap V4 - styling and responsive layouts.
@@ -33,10 +33,10 @@ I used JQuery as a helper library for working with the html DOM.
 [[https://github.com/Gmadges/fluidPainter/blob/master/img/BasicLayout.png|alt=octocat]]
 
 ##### API design:
-My main idea was to make the emscripten portion of the code act like an API. Another point of inspiration came from OpenCV and its use of the "Mat" class as a data structure that could be passed thorugh different operations.
+My main idea was to make the emscripten portion of the code act like an API. Another point of inspiration came from OpenCV and its use of the "Mat" class as a data structure that could be passed through different operations.
 
 ##### Buffers:
-The system works around the idea of manipulating 'buffers' of data. I used 2d textures bound to framebuffers to as my buffer data structure. I wanted to use WebGL as a method of improving performance, therefore textures were my only choice to have accessible data.
+The system works around the idea of manipulating 'buffers' of data. I used 2D textures bound to a framebuffer to as my data structure. I wanted to use WebGL as a method of improving performance, therefore textures were my only choice to have accessible data.
 
 ##### Using Emscripten
 Decided to let the main loop be controlled by the javascript portion for maximum flexibility to the user. I used emscriptens in built cpp binding code "Embind" as my tool of choice to create javascript bindings.
@@ -56,17 +56,15 @@ wrote a generic class to handle this. suited itself to TDD so i did that.
 problem was that i wanted to instantiate a set amount of buffers and not have to recreate them due to performance and a limited amount of buffers being available.
 
 #### Trade Offs:
-Code readability using .hpp files instead of standard .h/.cpp due to linking errors and embind.
-I put input above performance. I could have throttled the input somewhat.
-But i wanted the user experience to be solid.
+* Using the embind functionality also resulted in linker errors when using .h and .cpp files. Therefore i chose the decision to use .hpp files.
 
 #### Improvements:
-* Improved user input. There is still artifects then the brush is moves quickly.
-* Better visualisation of the fluid to provide depth. You could use the pressure buffer to show depth. //todo
-* Get it working on mac
-* boundary checks on the fluid solver should be implemented
-* More user control and expansion. e.g. load own brushes and starter image and create own shaders.
+* Improved user input. There are still artifices when the brush moves quickly across the canvas.
+* Better visualisation of the fluid. I think the best improvement would be to add a level of depth to the image. One idea I had was to use pressure buffer as a bump/normal map because it would give and idea of the density of the fluid.
+* Support Mac OSX. I was unable to solve the problems found on Mac machines. I think it is something related to the webGL drivers.
+* Boundary checks on the fluid solver should be implemented.
+* Additional user control and expansion. e.g. the ability load own brush textures and canvas images. It would also be cool from a developers standpoint to support custom shaders being used with buffers.
 
 #### References:
-Chen, Z., Kim, B., Ito, D. and Wang, H., 2015. Wetbrush: Gpu-based 3d painting simulation at the bristle level. ACM Transactions on Graphics (TOG), 34(6), p.200.
-Harris, M.J., 2005, July. Fast fluid dynamics simulation on the GPU. In SIGGRAPH Courses (p. 220).
+1. Chen, Z., Kim, B., Ito, D. and Wang, H., 2015. Wetbrush: Gpu-based 3d painting simulation at the bristle level. ACM Transactions on Graphics (TOG), 34(6), p.200.
+2. Harris, M.J., 2005, July. Fast fluid dynamics simulation on the GPU. In SIGGRAPH Courses (p. 220).
