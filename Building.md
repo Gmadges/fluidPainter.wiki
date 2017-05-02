@@ -85,7 +85,7 @@ $ ./emsdk activate emscripten-1.35.0 clang-tag-e1.35.0-64bit
 $ source ./emsdk_env.sh
 ```
 We should now have emscripten, node & npm in our PATH.
-Now follow the [Getting and Building the Code](#building) 
+Now follow the "Getting and Building the Code" guide to build the project. 
 
 
 
