@@ -57,6 +57,7 @@ problem was that i wanted to instantiate a set amount of buffers and not have to
 
 #### Trade Offs:
 * Using the embind functionality also resulted in linker errors when using .h and .cpp files. Therefore i chose the decision to use .hpp files.
+* Using Emscripten to handle webgl makes it very difficult to use pass data at run time. One example of how limiting this can be is that I wanted to implement the ability to load an image that the user can manipulate. you can not pass file data directly to emscripten, therefore I thought I could work around this by loading the image to a texture in javascript and then passing the texture id to be bound by the emscripten code. I could not get this to work because texture id's are not used with webGL and the ids being generated in emscripten were being done by itself not webGL. Maybe this is possible with a lot of hacking but i doubt it is worth it.   
 
 #### Improvements:
 * Improved user input. There are still artifices when the brush moves quickly across the canvas.
