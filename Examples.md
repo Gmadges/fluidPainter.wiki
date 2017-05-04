@@ -5,3 +5,6 @@
 
 [[https://github.com/Gmadges/fluidPainter/blob/master/img/mountains.png|alt=octocat]]
 * Image by Idris Miles.
+
+[[https://github.com/Gmadges/fluidPainter/blob/master/img/bobRossMountain.png|alt=octocat]]
+* Image by George Madges.
