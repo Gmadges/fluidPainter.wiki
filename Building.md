@@ -36,7 +36,8 @@ It will also look for changes made and rebuild and refresh accordingly.
 
 #### Manually Building
 
-2 Steps to build the project "manually"
+There are 2 Steps to build the project "manually".
+Building the typescript and the Emscripten.
 
 ##### Typescript
 Install typescript globally so we can call it easier
@@ -62,7 +63,7 @@ The "make clean" command is important if any changes have occured to data that w
 Installing Emscripten at University
 -----------------------------
 
-This guide is specific to building emscripten on the uni machines.
+This guide is specific to building emscripten on the Bournemouth University machines.
 
 #### Emscripten
 Download the emsdk from [here.](https://kripken.github.io/emscripten-site/dsocs/getting_started/downloads.html)
