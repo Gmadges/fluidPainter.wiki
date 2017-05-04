@@ -33,27 +33,29 @@ I used JQuery for most of the code that required listening to DOM events and any
 [[https://github.com/Gmadges/fluidPainter/blob/master/img/BasicLayout.png|alt=octocat]]
 
 ##### API design:
-My main idea was to make the emscripten portion of the code act like an API. Another point of inspiration came from OpenCV and its use of the "Mat" class as a data structure that could be passed through different operations.
+My main idea was to make the emscripten portion of the code act like an API. That way any one could use it as a third party library and create their own fluid simulation.
+The style of the library was partly inspired by OpenCV. I like the method of having this main data structure in openCV's case a "Mat" in mine a "buffer" that could be passed along different process like a pipeline and then display the result.
 
 ##### Buffers:
-The system works around the idea of manipulating 'buffers' of data. I used 2D textures bound to a framebuffer to as my data structure. I wanted to use WebGL as a method of improving performance, therefore textures were my only choice to have accessible data.
+The system works around the idea of manipulating 'buffers' of data. I used 2D textures bound to a framebuffer to as my data structure. I wanted to use WebGL as a method of improving performance, therefore textures were my only choice to have accessible data. These are all 4 channel due to webGL not liking to support any less channels.
 
 ##### Using Emscripten
-Decided to let the main loop be controlled by the javascript portion for maximum flexibility to the user. I used emscriptens in built cpp binding code "Embind" as my tool of choice to create javascript bindings.
+Decided to let the main loop be controlled by the javascript portion for maximum flexibility to the user. I used emscriptens own binding library "Embind" as my tool of choice to create javascript bindings. This worked well, although it did cause link issues resulting the use of .hpp files.
 
 ##### Fluid solving:
-GPU Gems was a main source of info for the fluid simulation. I had to manipulate the code slightly to work for webGL.
-look at the other webgl chrome experiemnt for a look at what webGL 1.0 is capable of producing.
+GPU Gems[2] was a main source of info for the fluid simulation. Most could be converted to work with webGL with small changes due to webGL's low specification.
+I used a grid based system because of its stabiltiy, reliability and speed.
 
 ##### User input:
-User interaction proved to be quite tricky. Interaction between the typescript layer and emscripten proved to be not the easiest thing to do.
-I kept most user input code on the javascript side to give the greatest flexibilty.
-generate vertex arrays and such on the fly with textures strethed across them.
-and I use an array style stucture in asm to store for easier code manipulation on the thingy side
+User interaction proved to be quite tricky. Interaction between the javascript layer and emscripten proved to be a point of difficulty. I kept most user input code on the javascript side to give the greatest flexibilty when designing. the biggest problem was recieving javascript code on the C++ side. Obviously C++ is a very strictly typed 
+language and it needs things to be tighly defined unliuke javascript. At one point i needed to pass an array filled with custom data the emscripten portion of the code. My solution was to use an array style stucture defined in c++ and add a wrapper around it for inputing data and resetting. This allowed me to easily write code using this data structure in the C++ portion of the code.
+
+##### Drawing Lines:
+Drawing lines proved to be more difficult than I had expected. To draw I record the positon of the mouse over the canvas when the mouseMove event is fired. The event does not fire often enough to get smooth lines. To try and get around this. I store the last 3 positions of the mouse and generate two quads in a line. I reason i use two quads is to account for any bends so they appear smoother. This could still use some improvement. Artefacts appear still with the texture either being stretched or strange lines appearing.  
 
 ##### Undo/Redo
-wrote a generic class to handle this. suited itself to TDD so i did that.
-problem was that i wanted to instantiate a set amount of buffers and not have to recreate them due to performance and a limited amount of buffers being available.
+I wrote a generic class to handle my undo buffers. The task suited itself to TDD(Test Driven development) so I defined some tests based on the functionality I needed and worked from there.
+The problem I had over using conventional arrays was that I wanted to instantiate a set amount of buffers and not have to recreate them. the class acts as a wrapper moving the arrays index around and shifting the buffers based on the undo/redo action.
 
 #### Trade Offs:
 * Using the embind functionality also resulted in linker errors when using .h and .cpp files. Therefore i chose the decision to use .hpp files.
@@ -65,6 +67,7 @@ problem was that i wanted to instantiate a set amount of buffers and not have to
 * Support Mac OSX. I was unable to solve the problems found on Mac machines. I think it is something related to the webGL drivers.
 * Boundary checks on the fluid solver should be implemented.
 * Additional user control and expansion. e.g. the ability load own brush textures and canvas images. It would also be cool from a developers standpoint to support custom shaders being used with buffers.
+* Reduce the amount of resets needed when changing settings. e.g. when resizing copy the existing image to the new buffer.
 
 #### References:
 1. Chen, Z., Kim, B., Ito, D. and Wang, H., 2015. Wetbrush: Gpu-based 3d painting simulation at the bristle level. ACM Transactions on Graphics (TOG), 34(6), p.200.
